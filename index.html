@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odela Sathwika — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #FAF9F5; }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+  p, li, span, a, div { font-family: 'Inter', sans-serif; }
+  a { text-decoration: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes shimmerText { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+  @keyframes floatY { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(8deg); } }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(236,72,153,0.45); } 50% { box-shadow: 0 0 0 7px rgba(236,72,153,0); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .fade-in { animation: fadeUp 0.8s ease forwards; }
+  @media (prefers-reduced-motion: reduce) { *, .fade-in, .grad-text { animation: none !important; opacity: 1 !important; background-position: 0 0 !important; } }
+  .navlink { color: #AEB4C2; font-size: 14px; font-weight: 500; position: relative; padding-bottom: 3px; transition: color 0.25s ease; }
+  .navlink::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: linear-gradient(90deg, #F59E0B, #EC4899); transition: width 0.3s ease; }
+  .navlink:hover { color: #ffffff; }
+  .navlink:hover::after { width: 100%; }
+
+  .grad-text { background: linear-gradient(90deg, #F59E0B, #EC4899, #F59E0B); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmerText 7s linear infinite; }
+  .grad-btn { background: linear-gradient(90deg, #F59E0B, #EC4899); background-size: 160% auto; color: #ffffff; transition: background-position 0.4s ease, transform 0.2s ease; }
+  .grad-btn:hover { background-position: 100% 0; transform: translateY(-2px); }
+  .ghost-btn { border: 1px solid rgba(255,255,255,0.28); color: #E6E8EE; transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease; }
+  .ghost-btn:hover { border-color: #F59E0B; background: rgba(245,158,11,0.08); transform: translateY(-2px); }
+
+  .pill { background: #F0EEE6; color: #44433e; border-radius: 999px; padding: 7px 15px; font-size: 13px; font-weight: 500; transition: transform 0.2s ease, background 0.2s ease; }
+  .pill:hover { transform: translateY(-2px); background: #E7E3D5; }
+  .tag { background: #EDF4F2; color: #0F6B5C; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; }
+
+  .card { background: #ffffff; border: 1px solid #EBE8DC; border-radius: 16px; padding: 28px; position: relative; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; height: 4px; width: 0%; background: linear-gradient(90deg, #F59E0B, #EC4899); transition: width 0.35s ease; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(20,20,19,0.09); }
+  .card:hover::before { width: 100%; }
+
+  .badge { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #F59E0B, #EC4899); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .bullet { margin: 0 0 8px 0; padding-left: 18px; position: relative; color: #44433e; font-size: 14.5px; line-height: 1.55; }
+  .bullet::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #EC4899; }
+  .bullet-dark { margin: 0 0 8px 0; padding-left: 18px; position: relative; color: #C7CBD6; font-size: 14.5px; line-height: 1.55; }
+  .bullet-dark::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #F59E0B; }
+
+  .section-tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .section-tag-light { color: #EC4899; }
+  .section-tag-dark { color: #F59E0B; }
+
+  .timeline-dot { position: absolute; left: -36px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #EC4899); animation: pulseRing 2.4s ease-in-out infinite; }
+  .marquee-track { display: flex; gap: 40px; white-space: nowrap; animation: marquee 22s linear infinite; width: max-content; }
+</style>
+</head>
+<body>
+
+<div style="font-family: 'Inter', sans-serif; overflow: hidden;">
+
+  <!-- ===== DARK BAND 1 : NAV + HERO + MARQUEE ===== -->
+  <div style="background: #0B1120; position: relative; overflow: hidden;">
+
+    <div style="position: absolute; top: -40px; right: -30px; width: 220px; height: 220px; border: 1px solid rgba(245,158,11,0.35); border-radius: 50%; animation: floatY 9s ease-in-out infinite; pointer-events: none;"></div>
+    <div style="position: absolute; top: 160px; right: 160px; width: 70px; height: 70px; border: 1px solid rgba(236,72,153,0.4); animation: spinSlow 14s linear infinite; pointer-events: none;"></div>
+    <div style="position: absolute; bottom: 40px; left: -20px; width: 140px; height: 140px; border: 1px solid rgba(245,158,11,0.22); border-radius: 50%; animation: floatY 11s ease-in-out infinite reverse; pointer-events: none;"></div>
+
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1;">
+
+      <!-- NAV -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 0;">
+        <a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #ffffff;">Odela Sathwika</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 26px;">
+          <a href="#about" class="navlink">About</a>
+          <a href="#skills" class="navlink">Skills</a>
+          <a href="#experience" class="navlink">Experience</a>
+          <a href="#projects" class="navlink">Projects</a>
+          <a href="#contact" class="navlink">Contact</a>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div id="top" style="padding: 72px 0 56px; display: flex; flex-direction: column; gap: 20px; max-width: 760px;">
+        <span class="fade-in section-tag section-tag-dark" style="animation-delay: 0.05s;">Analyst · Business &amp; Data</span>
+        <h1 class="fade-in grad-text" style="font-size: 58px; line-height: 1.08; animation-delay: 0.15s;">Odela Sathwika</h1>
+        <p class="fade-in" style="font-size: 17.5px; color: #C7CBD6; line-height: 1.65; margin: 0; animation-delay: 0.25s;">
+          Analytical and results-driven Analyst with 1.5+ years turning operational data into
+          dashboards, KPIs, and decisions that hold up in the room — across client engagements
+          in operations, revenue, and data quality.
+        </p>
+        <div class="fade-in" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; animation-delay: 0.35s;">
+          <a href="mailto:sathwikaodela13@gmail.com" class="grad-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">Get in touch</a>
+          <a href="https://www.linkedin.com/in/sathwika-odela-4b4177259/" class="ghost-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">LinkedIn</a>
+          <a href="https://github.com/Sathwika-13" class="ghost-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; overflow: hidden; position: relative; z-index: 1;">
+      <div class="marquee-track">
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">SQL</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Python</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Power BI</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Tableau</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">MS Excel</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Snowflake</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Azure</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">dbt</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Generative AI / RAG</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">SQL</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Python</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Power BI</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Tableau</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">MS Excel</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Snowflake</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Azure</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">dbt</span>
+        <span style="color: #8A91A3;">·</span>
+        <span style="color: #8A91A3; font-size: 14px; font-weight: 600;">Generative AI / RAG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CREAM BAND : ABOUT + COMPETENCIES ===== -->
+  <div style="background: #FAF9F5;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 72px 40px; display: flex; flex-direction: column; gap: 28px;">
+      <span class="section-tag section-tag-light" id="about">About</span>
+      <h2 style="font-size: 30px; color: #141413;">Professional Summary</h2>
+      <p style="font-size: 15.5px; color: #44433e; line-height: 1.8; max-width: 860px; margin: 0;">
+        Analytical and results-driven professional with 1.5+ years of experience at Compass Group
+        India, supporting business operations, stakeholder coordination, performance reporting, and
+        data-driven decision-making across client engagements. Experienced in analyzing operational
+        data, developing management reports and dashboards, monitoring KPIs, identifying trends, and
+        supporting process improvement initiatives. Proficient in SQL, Python, MS Excel, Power BI, and
+        Tableau, with working knowledge of business analysis, data modeling, cloud technologies, and
+        ETL/ELT workflows. Familiar with Snowflake, Azure, and dbt, along with Generative AI concepts
+        including LLMs and RAG.
+      </p>
+
+      <div id="skills" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
+        <span class="pill">Business Analysis &amp; Requirements Gathering</span>
+        <span class="pill">KPI Monitoring &amp; Performance Reporting</span>
+        <span class="pill">Stakeholder Coordination</span>
+        <span class="pill">Trend &amp; Root Cause Analysis</span>
+        <span class="pill">Process Mapping &amp; Improvement</span>
+        <span class="pill">Data Modeling &amp; ETL/ELT</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px;">
+        <div class="card" style="padding: 22px;">
+          <h3 style="font-size: 13.5px; color: #EC4899; margin-bottom: 8px;">Querying &amp; BI</h3>
+          <p style="margin: 0; font-size: 14px; color: #44433e;">SQL, Python, Power BI, Tableau, Dashboard Development</p>
+        </div>
+        <div class="card" style="padding: 22px;">
+          <h3 style="font-size: 13.5px; color: #EC4899; margin-bottom: 8px;">Data &amp; Cloud</h3>
+          <p style="margin: 0; font-size: 14px; color: #44433e;">Snowflake, Azure Data Factory, Azure Data Lake Gen2, MS Excel</p>
+        </div>
+        <div class="card" style="padding: 22px;">
+          <h3 style="font-size: 13.5px; color: #EC4899; margin-bottom: 8px;">Generative AI</h3>
+          <p style="margin: 0; font-size: 14px; color: #44433e;">LLM Fundamentals, RAG, AI Agents, Tool Calling</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DARK BAND 2 : EXPERIENCE TIMELINE ===== -->
+  <div style="background: #0B1120; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 60px; right: -40px; width: 160px; height: 160px; border: 1px solid rgba(245,158,11,0.25); border-radius: 50%; animation: floatY 10s ease-in-out infinite;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 72px 40px; position: relative; z-index: 1;">
+      <span class="section-tag section-tag-dark" id="experience">Experience</span>
+      <h2 style="font-size: 30px; color: #ffffff; margin-top: 8px; margin-bottom: 8px;">Where I've worked</h2>
+      <p style="font-size: 14.5px; color: #8A91A3; margin: 0 0 40px 0;">Compass Group India, Hyderabad &nbsp;·&nbsp; Assistant Manager — Client Operations / Staffing Engagements &nbsp;·&nbsp; June 2025 – November 2026</p>
+
+      <div style="position: relative; padding-left: 40px; border-left: 2px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; gap: 44px;">
+
+        <div style="position: relative;">
+          <div class="timeline-dot"></div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <h3 style="font-size: 17px; color: #ffffff;">FedEx &nbsp;<span style="font-weight: 400; color: #8A91A3; font-size: 14px;">— via Compass Group</span></h3>
+            <span style="font-size: 13px; color: #8A91A3; font-style: italic;">July 2026 – November 2026</span>
+          </div>
+          <p style="margin: 0 0 10px 0; font-size: 13.5px; color: #8A91A3; font-style: italic;">Assistant Manager — Staffing Engagement</p>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet-dark">Coordinated with client stakeholders across 5+ weekly touchpoints on operational requirements.</li>
+            <li class="bullet-dark">Improved on-time management reporting by 15% and cut issue resolution time by 20%.</li>
+            <li class="bullet-dark">Drove 6 process improvement initiatives across 3 client workstreams.</li>
+          </ul>
+        </div>
+
+        <div style="position: relative;">
+          <div class="timeline-dot"></div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <h3 style="font-size: 17px; color: #ffffff;">Sify Technologies &nbsp;<span style="font-weight: 400; color: #8A91A3; font-size: 14px;">— via Compass Group</span></h3>
+            <span style="font-size: 13px; color: #8A91A3; font-style: italic;">June 2025 – July 2026</span>
+          </div>
+          <p style="margin: 0 0 10px 0; font-size: 13.5px; color: #8A91A3; font-style: italic;">Graduate Engineer Trainee (GET)</p>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet-dark">Analyzed data with SQL and Excel to support reporting on 15+ KPIs.</li>
+            <li class="bullet-dark">Built 8 Power BI dashboards, lifting PM schedule completion to 95%.</li>
+            <li class="bullet-dark">Queried Snowflake across 5 data sources; improved billing accuracy by 10%.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CREAM BAND : PROJECTS + EDUCATION ===== -->
+  <div style="background: #FAF9F5;">
+    <div id="projects" style="max-width: 1180px; margin: 0 auto; padding: 72px 40px 0;">
+      <span class="section-tag section-tag-light">Projects</span>
+      <h2 style="font-size: 30px; color: #141413; margin-top: 8px; margin-bottom: 32px;">Selected Projects</h2>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+
+        <div class="card">
+          <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div class="badge">DC</div>
+            <div>
+              <h3 style="font-size: 16px; color: #141413;">Data Center Energy &amp; Cost Optimization</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span>
+              </div>
+            </div>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet">Analyzed energy use across 50+ assets; built cost and PUE KPIs.</li>
+            <li class="bullet">Flagged top 10 high-consumption assets, projecting 12% cost savings.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div class="badge">RL</div>
+            <div>
+              <h3 style="font-size: 16px; color: #141413;">Revenue Leakage &amp; Profitability Intelligence</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Power BI</span>
+              </div>
+            </div>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet">Reconciled 10,000+ invoice records, catching 150+ mismatches worth ₹25L+.</li>
+            <li class="bullet">Built BI dashboards projected to recover 8% of leaked revenue.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div class="badge">DQ</div>
+            <div>
+              <h3 style="font-size: 16px; color: #141413;">Data Quality &amp; Business Trust Monitoring</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Azure</span><span class="tag">dbt</span>
+              </div>
+            </div>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet">Built SQL + dbt validation rules across 25+ tables.</li>
+            <li class="bullet">Improved data accuracy by 18% with Python-based transformations.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px;">
+            <div class="badge">BE</div>
+            <div>
+              <h3 style="font-size: 16px; color: #141413;">Business Expansion &amp; Location Feasibility</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+                <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Power BI</span>
+              </div>
+            </div>
+          </div>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li class="bullet">Scored 6 candidate locations on demand, cost, and competition.</li>
+            <li class="bullet">Backed a 2-location expansion recommendation with feasibility dashboards.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 40px 72px;">
+      <span class="section-tag section-tag-light">Education</span>
+      <h2 style="font-size: 26px; color: #141413; margin-top: 8px; margin-bottom: 24px;">Education &amp; Achievements</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+          <div>
+            <p style="margin: 0; font-size: 15px; font-weight: 600; color: #141413;">Sreenidhi Institute of Science and Technology, Hyderabad</p>
+            <p style="margin: 2px 0 0 0; font-size: 13.5px; color: #6b6a62;">B.Tech — Electrical and Electronics Engineering</p>
+          </div>
+          <span style="font-size: 13.5px; color: #6b6a62;">2021 – 2025 · GPA 8.5/10</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #141413;">Narayana Junior College</p>
+          <span style="font-size: 13.5px; color: #6b6a62;">2021 · 982/1000</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;">
+          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #141413;">Sacred Heart High School</p>
+          <span style="font-size: 13.5px; color: #6b6a62;">2019 · 9.7/10</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 20px; max-width: 760px;">
+        <p style="margin: 0; font-size: 14px; color: #44433e; line-height: 1.6;">
+          <strong style="color: #141413;">STAR Award — Compass Group India:</strong> Recognized for outstanding
+          performance, client engagement, and professional contribution during the Sify Data Center engagement.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CREAM BAND : DIGITAL MARKETING ===== -->
+  <div style="background: #FAF9F5;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 40px 72px;">
+      <span class="section-tag section-tag-light">Also</span>
+      <h2 style="font-size: 26px; color: #141413; margin-top: 8px; margin-bottom: 18px;">Digital Marketing</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span class="pill">Meta Ads</span>
+        <span class="pill">Google Ads</span>
+        <span class="pill">Ad Campaign Management</span>
+        <span class="pill">Email Campaigns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DARK BAND 3 : CONTACT ===== -->
+  <div id="contact" style="background: #0B1120; position: relative; overflow: hidden;">
+    <div style="position: absolute; bottom: -30px; left: 60px; width: 180px; height: 180px; border: 1px solid rgba(236,72,153,0.3); border-radius: 50%; animation: floatY 10s ease-in-out infinite reverse;"></div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 80px 40px; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; align-items: flex-start;">
+      <span class="section-tag section-tag-dark">Contact</span>
+      <h2 class="grad-text" style="font-size: 36px;">Let's build something data-driven.</h2>
+      <p style="margin: 0; font-size: 15px; color: #C7CBD6; max-width: 520px; line-height: 1.6;">
+        Open to Business Analyst and Data Analyst roles. Reach out by phone, email, or connect on LinkedIn and GitHub.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+        <a href="tel:+916309497262" class="grad-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">+91 6309497262</a>
+        <a href="mailto:sathwikaodela13@gmail.com" class="ghost-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">Email</a>
+        <a href="https://www.linkedin.com/in/sathwika-odela-4b4177259/" class="ghost-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">LinkedIn</a>
+        <a href="https://github.com/Sathwika-13" class="ghost-btn" style="border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600;">GitHub</a>
+      </div>
+      <p style="margin-top: 36px; font-size: 12.5px; color: #5C6378;">Hyderabad, India</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
